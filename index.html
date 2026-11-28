@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Auto Clean - Controle</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo">
+            <div class="logo-icon">AC</div>
+            <div>
+                <h1>AUTO CLEAN</h1>
+                <p>Sistema de gerenciamento</p>
+            </div>
+        </div>
+
+        <div class="date-box">
+            <span>Data de hoje</span>
+            <strong id="dataAtual">--/--/----</strong>
+        </div>
+    </header>
+
+    <!-- DASHBOARD -->
+
+    <section class="dashboard">
+
+        <div class="card blue">
+            <div>
+                <p>Faturamento de hoje</p>
+                <h2 id="totalHoje">R$ 0,00</h2>
+            </div>
+            <div class="card-icon">$</div>
+        </div>
+
+        <div class="card">
+            <div>
+                <p>Serviços de hoje</p>
+                <h2 id="quantidadeHoje">0</h2>
+            </div>
+            <div class="card-icon">S</div>
+        </div>
+
+        <div class="card">
+            <div>
+                <p>Total de serviços</p>
+                <h2 id="totalServicos">0</h2>
+            </div>
+            <div class="card-icon">+</div>
+        </div>
+
+    </section>
+
+    <!-- CADASTRO E HISTÓRICO -->
+
+    <main class="content">
+
+        <!-- NOVO SERVIÇO -->
+
+        <section class="form-card">
+
+            <div class="section-title">
+                <h2>Novo serviço</h2>
+                <p>Registre um atendimento</p>
+            </div>
+
+            <form id="formServico">
+
+                <label for="nomeCliente">Nome do cliente</label>
+                <input
+                    type="text"
+                    id="nomeCliente"
+                    placeholder="Digite o nome"
+                    required
+                >
+
+                <label for="telefoneCliente">Telefone</label>
+                <input
+                    type="tel"
+                    id="telefoneCliente"
+                    placeholder="(00) 00000-0000"
+                >
+
+                <label for="tipoVeiculo">Tipo de veículo</label>
+                <select id="tipoVeiculo" required>
+                    <option value="">Selecione o veículo</option>
+                    <option value="Carro">🚗 Carro</option>
+                    <option value="Moto">🏍️ Moto</option>
+                </select>
+
+                <label for="placaCarro">Placa do veículo</label>
+                <input
+                    type="text"
+                    id="placaCarro"
+                    placeholder="ABC-1234"
+                    maxlength="8"
+                    required
+                >
+
+                <label for="tipoServico">Tipo de serviço</label>
+                <select id="tipoServico" required>
+                    <option value="">Selecione o serviço</option>
+
+                    <optgroup label="Serviços para carros">
+                        <option value="Lavagem simples">Lavagem simples</option>
+                        <option value="Lavagem completa">Lavagem completa</option>
+                        <option value="Lavagem detalhada">Lavagem detalhada</option>
+                        <option value="Higienização automotiva">Higienização automotiva</option>
+                        <option value="Polimento">Polimento</option>
+                        <option value="Enceramento">Enceramento</option>
+                    </optgroup>
+
+                    <optgroup label="Serviços para motos">
+                        <option value="Lavagem simples de moto">Lavagem simples de moto</option>
+                        <option value="Lavagem completa de moto">Lavagem completa de moto</option>
+                        <option value="Lavagem detalhada de moto">Lavagem detalhada de moto</option>
+                        <option value="Polimento de moto">Polimento de moto</option>
+                        <option value="Higienização de moto">Higienização de moto</option>
+                    </optgroup>
+
+                    <option value="Outro">Outro serviço</option>
+                </select>
+
+                <label for="descricaoServico">Descrição do serviço</label>
+                <textarea
+                    id="descricaoServico"
+                    placeholder="Descreva os detalhes do serviço realizado..."
+                    rows="4"
+                ></textarea>
+
+                <label for="valorServico">Valor cobrado</label>
+
+                <div class="valor-input">
+                    <span>R$</span>
+                    <input
+                        type="number"
+                        id="valorServico"
+                        placeholder="0,00"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn">
+                    REGISTRAR SERVIÇO
+                </button>
+
+                <p id="mensagem" class="mensagem"></p>
+
+            </form>
+
+        </section>
+
+        <!-- HISTÓRICO -->
+
+        <section class="services-card">
+
+            <div class="services-header">
+                <div>
+                    <h2>Histórico de serviços</h2>
+                    <p id="filtroInfo">Mostrando todos os serviços de hoje</p>
+                </div>
+            </div>
+
+            <div class="pesquisa">
+                <input
+                    type="search"
+                    id="buscaHistorico"
+                    placeholder="Pesquisar por nome, telefone ou placa..."
+                >
+            </div>
+
+            <div id="listaServicos" class="lista-servicos">
+
+                <div class="empty">
+                    <div class="empty-icon">📋</div>
+                    <h3>Nenhum serviço registrado</h3>
+                    <p>Os serviços aparecerão aqui.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        AUTO CLEAN © 2026 - Sistema de controle
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
